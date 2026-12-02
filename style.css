@@ -1,3 +1,10 @@
+:root {
+	--color-primary: #2f6f4f;
+	--color-danger: #b03a3a;
+	--color-muted: #7a8a80;
+	--color-bg: #f3f5f4;
+}
+
 * {
 	box-sizing: border-box;
 }
@@ -10,12 +17,12 @@ body {
 		'Segoe UI',
 		Roboto,
 		sans-serif;
-	background: #f3f5f4;
+	background: var(--color-bg);
 	color: #1f2a24;
 }
 
 .header {
-	background: #2f6f4f;
+	background: var(--color-primary);
 	color: #ffffff;
 	padding: 24px 16px 20px;
 	text-align: center;
@@ -59,7 +66,7 @@ body {
 	font-size: 1rem;
 	border: none;
 	border-radius: 8px;
-	background: #2f6f4f;
+	background: var(--color-primary);
 	color: #ffffff;
 	cursor: pointer;
 }
@@ -85,7 +92,7 @@ body {
 .bill input[type='checkbox'] {
 	width: 24px;
 	height: 24px;
-	accent-color: #2f6f4f;
+	accent-color: var(--color-primary);
 	cursor: pointer;
 	flex-shrink: 0;
 }
@@ -104,19 +111,19 @@ body {
 .bill-date {
 	display: block;
 	font-size: 0.85rem;
-	color: #2f6f4f;
+	color: var(--color-primary);
 	margin-top: 2px;
 }
 
 .bill.paid .bill-name {
 	text-decoration: line-through;
-	color: #7a8a80;
+	color: var(--color-muted);
 }
 
 .delete-btn {
 	border: none;
 	background: none;
-	color: #b03a3a;
+	color: var(--color-danger);
 	font-size: 0.9rem;
 	cursor: pointer;
 	padding: 6px;
@@ -124,7 +131,7 @@ body {
 
 .empty {
 	text-align: center;
-	color: #7a8a80;
+	color: var(--color-muted);
 }
 
 /* Pasek „Dostępna nowa wersja” */
@@ -147,7 +154,7 @@ body {
 	font-size: 0.95rem;
 	border: none;
 	border-radius: 8px;
-	background: #2f6f4f;
+	background: var(--color-primary);
 	color: #ffffff;
 	cursor: pointer;
 }
@@ -162,13 +169,13 @@ body {
 }
 
 .net-status.offline {
-	background: #b03a3a;
+	background: var(--color-danger);
 }
 
 /* Historia płatności */
 .history-month h2 {
 	font-size: 1.1rem;
-	color: #2f6f4f;
+	color: var(--color-primary);
 	text-transform: capitalize;
 	margin: 20px 0 10px;
 }
@@ -177,5 +184,36 @@ body {
 	display: block;
 	margin-top: 20px;
 	text-align: center;
-	color: #2f6f4f;
+	color: var(--color-primary);
+}
+
+/* Duże ekrany: szersza strona i rachunki w dwóch kolumnach */
+@media (min-width: 768px) {
+	.container {
+		max-width: 860px;
+	}
+
+	.bill-list {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+	}
+
+	.bill {
+		margin-bottom: 0;
+	}
+}
+
+.install-hint {
+	margin-top: 24px;
+	text-align: center;
+	font-size: 0.85rem;
+	color: var(--color-muted);
+}
+
+/* Aplikacja uruchomiona po instalacji – podpowiedź nie jest potrzebna */
+@media (display-mode: standalone) {
+	.install-hint {
+		display: none;
+	}
 }
