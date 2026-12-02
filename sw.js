@@ -1,4 +1,4 @@
-const WERSJA = 'v2'
+const WERSJA = 'v3'
 const CACHE_STATYCZNY = `rachunki-statyczny-${WERSJA}`
 
 const PLIKI_DO_PRECACHE = [
@@ -32,7 +32,34 @@ self.addEventListener('activate', event => {
 	self.clients.claim()
 })
 
-// Fetch – strategia cache-first (najpierw cache, potem sieć)
+// Fetch – każde żądanie strony przechodzi przez Service Workera
 self.addEventListener('fetch', event => {
-	event.respondWith(caches.match(event.request).then(response => response || fetch(event.request)))
+	const request = event.request
+	const url = new URL(request.url)
+
+	// Obsługujemy tylko GET z własnej domeny – resztę zostawiamy przeglądarce
+	if (request.method !== 'GET' || url.origin !== self.location.origin) return
+
+	event.respondWith(cacheFirst(request))
 })
+
+// Strategia cache first: najpierw cache, a gdy brak – sieć
+async function cacheFirst(request) {
+	const fromCache = await caches.match(request)
+	if (fromCache) return fromCache
+
+	try {
+		const fromNetwork = await fetch(request)
+		if (fromNetwork.ok) {
+			const cache = await caches.open(CACHE_STATYCZNY)
+			cache.put(request, fromNetwork.clone())
+		}
+		return fromNetwork
+	} catch (err) {
+		// Brak sieci i brak w cache
+		if (request.mode === 'navigate') {
+			return caches.match('./offline.html')
+		}
+		return new Response('', { status: 503, statusText: 'Offline' })
+	}
+}
