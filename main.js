@@ -91,7 +91,24 @@ function deleteBill(id) {
 }
 
 render()
+async function loadSuggestions() {
+	try {
+		const res = await fetch('data/suggestions.json')
+		const names = await res.json()
 
+		const datalist = document.getElementById('suggestions')
+		datalist.innerHTML = ''
+		names.forEach(name => {
+			const option = document.createElement('option')
+			option.value = name
+			datalist.appendChild(option)
+		})
+	} catch (err) {
+		console.error('Nie udało się wczytać podpowiedzi', err)
+	}
+}
+
+loadSuggestions()
 if ('serviceWorker' in navigator) {
 	navigator.serviceWorker
 		.register('./sw.js')
