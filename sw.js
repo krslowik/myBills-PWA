@@ -1,4 +1,4 @@
-const WERSJA = 'v6'
+const WERSJA = 'v7'
 const CACHE_STATYCZNY = `rachunki-statyczny-${WERSJA}`
 const CACHE_DANE = `rachunki-dane-${WERSJA}`
 
@@ -8,6 +8,8 @@ const PLIKI_DO_PRECACHE = [
 	'./offline.html',
 	'./style.css',
 	'./main.js',
+	'./history.html',
+	'./history.js',
 	'./manifest.json',
 	'./icon-192.png',
 	'./icon-512.png',
