@@ -1,4 +1,4 @@
-const WERSJA = 'v4'
+const WERSJA = 'v5'
 const CACHE_STATYCZNY = `rachunki-statyczny-${WERSJA}`
 const CACHE_DANE = `rachunki-dane-${WERSJA}`
 
@@ -21,7 +21,10 @@ self.addEventListener('install', event => {
 			caches.open(CACHE_DANE).then(cache => cache.add('./data/suggestions.json')),
 		]),
 	)
-	self.skipWaiting()
+})
+// Message – wiadomości od strony
+self.addEventListener('message', event => {
+	if (event.data === 'SKIP_WAITING') self.skipWaiting()
 })
 
 // Activate – usunięcie starych wersji cache
