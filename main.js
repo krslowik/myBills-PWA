@@ -109,9 +109,42 @@ async function loadSuggestions() {
 }
 
 loadSuggestions()
+let refreshing = false
+
 if ('serviceWorker' in navigator) {
-	navigator.serviceWorker
-		.register('./sw.js')
-		.then(reg => console.log('Service Worker zarejestrowany', reg))
-		.catch(err => console.error('Błąd rejestracji Service Workera', err))
+	window.addEventListener('load', async () => {
+		try {
+			const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' })
+			console.log('Service Worker zarejestrowany, scope:', reg.scope)
+
+			// Nowa wersja już czeka (zainstalowała się wcześniej)
+			if (reg.waiting) showUpdateBanner(reg.waiting)
+
+			// Przeglądarka znalazła nową wersję sw.js
+			reg.addEventListener('updatefound', () => {
+				const newWorker = reg.installing
+				newWorker.addEventListener('statechange', () => {
+					if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+						showUpdateBanner(newWorker)
+					}
+				})
+			})
+		} catch (err) {
+			console.error('Błąd rejestracji Service Workera', err)
+		}
+	})
+
+	// Nowy Service Worker przejął kontrolę nad stroną
+	navigator.serviceWorker.addEventListener('controllerchange', () => {
+		if (refreshing) window.location.reload()
+	})
+}
+
+function showUpdateBanner(worker) {
+	document.getElementById('update-banner').hidden = false
+
+	document.getElementById('update-btn').onclick = () => {
+		refreshing = true
+		worker.postMessage('SKIP_WAITING')
+	}
 }
