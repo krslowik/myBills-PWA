@@ -1,5 +1,6 @@
-const WERSJA = 'v3'
+const WERSJA = 'v4'
 const CACHE_STATYCZNY = `rachunki-statyczny-${WERSJA}`
+const CACHE_DANE = `rachunki-dane-${WERSJA}`
 
 const PLIKI_DO_PRECACHE = [
 	'./',
@@ -14,17 +15,23 @@ const PLIKI_DO_PRECACHE = [
 
 // Install – zapisanie plików aplikacji w cache
 self.addEventListener('install', event => {
-	event.waitUntil(caches.open(CACHE_STATYCZNY).then(cache => cache.addAll(PLIKI_DO_PRECACHE)))
+	event.waitUntil(
+		Promise.all([
+			caches.open(CACHE_STATYCZNY).then(cache => cache.addAll(PLIKI_DO_PRECACHE)),
+			caches.open(CACHE_DANE).then(cache => cache.add('./data/suggestions.json')),
+		]),
+	)
 	self.skipWaiting()
 })
 
 // Activate – usunięcie starych wersji cache
 self.addEventListener('activate', event => {
+	const aktualne = [CACHE_STATYCZNY, CACHE_DANE]
 	event.waitUntil(
 		caches.keys().then(keys =>
 			Promise.all(
 				keys.map(key => {
-					if (key !== CACHE_STATYCZNY) return caches.delete(key)
+					if (!aktualne.includes(key)) return caches.delete(key)
 				}),
 			),
 		),
@@ -40,6 +47,13 @@ self.addEventListener('fetch', event => {
 	// Obsługujemy tylko GET z własnej domeny – resztę zostawiamy przeglądarce
 	if (request.method !== 'GET' || url.origin !== self.location.origin) return
 
+	// Dane → STALE-WHILE-REVALIDATE: od razu z cache, w tle odświeżenie z sieci
+	if (url.pathname.includes('/data/')) {
+		event.respondWith(staleWhileRevalidate(event))
+		return
+	}
+
+	// Pliki aplikacji → CACHE FIRST
 	event.respondWith(cacheFirst(request))
 })
 
@@ -62,4 +76,20 @@ async function cacheFirst(request) {
 		}
 		return new Response('', { status: 503, statusText: 'Offline' })
 	}
+}
+// Strategia stale-while-revalidate: od razu kopia z cache, w tle nowa wersja z sieci
+async function staleWhileRevalidate(event) {
+	const cache = await caches.open(CACHE_DANE)
+	const fromCache = await cache.match(event.request)
+
+	const fromNetwork = fetch(event.request)
+		.then(res => {
+			if (res.ok) cache.put(event.request, res.clone())
+			return res
+		})
+		.catch(() => fromCache)
+
+	event.waitUntil(fromNetwork)
+
+	return fromCache || fromNetwork
 }
