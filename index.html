@@ -21,7 +21,9 @@
 
 	<main class="container">
 		<form id="add-form" class="add-form">
-			<input id="bill-name" type="text" placeholder="Nazwa rachunku, np. Tauron" maxlength="40" required>
+			<input id="bill-name" type="text" placeholder="Nazwa rachunku, np. Tauron" maxlength="40" list="suggestions"
+				required>
+			<datalist id="suggestions"></datalist>
 			<button type="submit">Dodaj</button>
 		</form>
 
