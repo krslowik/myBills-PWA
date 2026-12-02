@@ -1,17 +1,20 @@
-const CACHE_NAME = 'rachunki-pwa-v1'
-const urlsToCache = [
+const WERSJA = 'v2'
+const CACHE_STATYCZNY = `rachunki-statyczny-${WERSJA}`
+
+const PLIKI_DO_PRECACHE = [
 	'./',
 	'./index.html',
+	'./offline.html',
 	'./style.css',
 	'./main.js',
 	'./manifest.json',
 	'./icon-192.png',
-	'./icon-512.png'
+	'./icon-512.png',
 ]
 
 // Install – zapisanie plików aplikacji w cache
 self.addEventListener('install', event => {
-	event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache)))
+	event.waitUntil(caches.open(CACHE_STATYCZNY).then(cache => cache.addAll(PLIKI_DO_PRECACHE)))
 	self.skipWaiting()
 })
 
@@ -21,10 +24,10 @@ self.addEventListener('activate', event => {
 		caches.keys().then(keys =>
 			Promise.all(
 				keys.map(key => {
-					if (key !== CACHE_NAME) return caches.delete(key)
-				})
-			)
-		)
+					if (key !== CACHE_STATYCZNY) return caches.delete(key)
+				}),
+			),
+		),
 	)
 	self.clients.claim()
 })
