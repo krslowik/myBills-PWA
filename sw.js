@@ -1,4 +1,4 @@
-const WERSJA = 'v5'
+const WERSJA = 'v6'
 const CACHE_STATYCZNY = `rachunki-statyczny-${WERSJA}`
 const CACHE_DANE = `rachunki-dane-${WERSJA}`
 
