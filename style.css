@@ -164,3 +164,18 @@ body {
 .net-status.offline {
 	background: #b03a3a;
 }
+
+/* Historia płatności */
+.history-month h2 {
+	font-size: 1.1rem;
+	color: #2f6f4f;
+	text-transform: capitalize;
+	margin: 20px 0 10px;
+}
+
+.nav-link {
+	display: block;
+	margin-top: 20px;
+	text-align: center;
+	color: #2f6f4f;
+}
