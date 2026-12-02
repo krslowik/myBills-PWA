@@ -1,4 +1,4 @@
-const WERSJA = 'v2'
+const WERSJA = 'v3'
 const CACHE_STATYCZNY = `rachunki-statyczny-${WERSJA}`
 
 const PLIKI_DO_PRECACHE = [
