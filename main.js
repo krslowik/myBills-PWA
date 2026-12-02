@@ -109,6 +109,23 @@ async function loadSuggestions() {
 }
 
 loadSuggestions()
+
+function showNetworkStatus() {
+	const online = navigator.onLine
+	const badge = document.getElementById('net-status')
+
+	badge.textContent = online ? 'online' : 'offline'
+	badge.className = online ? 'net-status' : 'net-status offline'
+}
+
+window.addEventListener('online', () => {
+	showNetworkStatus()
+	loadSuggestions()
+})
+window.addEventListener('offline', showNetworkStatus)
+
+showNetworkStatus()
+
 let refreshing = false
 
 if ('serviceWorker' in navigator) {
