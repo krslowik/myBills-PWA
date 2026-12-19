@@ -23,35 +23,64 @@ Z początkiem nowego miesiąca wszystkie rachunki są ponownie niezapłacone.
 - zapis danych w pamięci urządzenia (`localStorage`) – bez serwera i bazy danych,
 - działanie offline, także dla stron, których nie ma w cache (strona `offline.html`),
 - układ responsywny (dwie kolumny na dużych ekranach),
-- możliwość instalacji na telefonie i komputerze (Web App Manifest).
+- możliwość instalacji na telefonie i komputerze (Web App Manifest),
+- własny przycisk „Zainstaluj aplikację” (Chrome, Edge) i okno instalacji ze zrzutami ekranu,
+- skróty z ikony aplikacji: „Dodaj rachunek” i „Historia płatności”,
+- komunikat, skąd uruchomiono aplikację (z ikony albo ze skrótu).
 
 ## Struktura plików
 
-| Plik                           | Opis                                                     |
-| ------------------------------ | -------------------------------------------------------- |
-| `index.html`                   | strona główna – lista rachunków                          |
-| `history.html`                 | historia płatności z poprzednich miesięcy                |
-| `offline.html`                 | strona wyświetlana offline, gdy brak strony w cache      |
-| `style.css`                    | wygląd, zmienne CSS, media queries, `display-mode`       |
-| `main.js`                      | logika aplikacji, rejestracja i aktualizacja SW          |
-| `history.js`                   | wyświetlanie historii płatności                          |
-| `sw.js`                        | Service Worker – cache, strategie, działanie offline     |
-| `data/suggestions.json`        | podpowiedzi nazw rachunków                               |
-| `manifest.json`                | opis aplikacji do instalacji (nazwa, ikony, kolory)      |
-| `icon-192.png`, `icon-512.png` | ikony aplikacji                                          |
+| Plik                           | Opis                                                 |
+| ------------------------------ | ---------------------------------------------------- |
+| `index.html`                   | strona główna – lista rachunków                      |
+| `history.html`                 | historia płatności z poprzednich miesięcy            |
+| `offline.html`                 | strona wyświetlana offline, gdy brak strony w cache  |
+| `style.css`                    | wygląd, zmienne CSS, media queries, `display-mode`   |
+| `main.js`                      | logika aplikacji, rejestracja i aktualizacja SW      |
+| `history.js`                   | wyświetlanie historii płatności                      |
+| `sw.js`                        | Service Worker – cache, strategie, działanie offline |
+| `data/suggestions.json`        | podpowiedzi nazw rachunków                           |
+| `manifest.json`                | opis aplikacji do instalacji (nazwa, ikony, kolory)  |
+| `icon-192.png`, `icon-512.png` | ikony aplikacji (`purpose: any`)                     |
+| `maskable-192.png`, `maskable-512.png` | ikony maskable – Android przycina je do swojego kształtu |
+| `screenshots/`                 | zrzuty ekranu do okna instalacji (`wide`, `narrow`)  |
 
+## Manifest
+
+Plik `manifest.json` opisuje, jak aplikacja wygląda i jak się instaluje.
+
+| Pole                              | Wartość / znaczenie                                                                     |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| `id`                              | `/moje-rachunki` – stały identyfikator; zmiana `start_url` nie tworzy „nowej” aplikacji |
+| `name`, `short_name`              | „Moje Rachunki” / „Rachunki” (pod ikoną)                                                |
+| `start_url`                       | `./?source=pwa` – po parametrze aplikacja wie, że uruchomiono ją z ikony                |
+| `scope`                           | `./` – adresy należące do aplikacji                                                     |
+| `display`                         | `standalone` – osobne okno bez paska przeglądarki                                       |
+| `theme_color`, `background_color` | `#2f6f4f` (jak `meta theme-color`), `#f3f5f4` (jak tło w CSS)                           |
+| `icons`                           | 192 i 512 px z `purpose: any` oraz `maskable`                                           |
+| `shortcuts`                       | „Dodaj rachunek” (`?source=skrot&akcja=dodaj`), „Historia płatności”                    |
+| `screenshots`                     | `wide` 1280×720 i `narrow` 540×960 – bogatsze okno instalacji                           |
+
+**Instalacja:** przycisk „Zainstaluj aplikację” pojawia się po zdarzeniu `beforeinstallprompt`
+(tylko Chrome i Edge, gdy aplikacja nie jest jeszcze zainstalowana). W zainstalowanej aplikacji
+(`display-mode: standalone`) przycisk jest ukryty.
+
+**Uwaga:** po zmianie manifestu trzeba podbić `WERSJA` w `sw.js` (manifest jest w cache),
+a zainstalowaną aplikację czasem przeinstalować, żeby zobaczyć np. nowe skróty.
 
 ## Service Worker
 
-| Zasoby                                  | Strategia              | Cache                     |
-| --------------------------------------- | ---------------------- | ------------------------- |
-| pliki aplikacji (HTML, CSS, JS, ikony)  | cache first            | `rachunki-statyczny-vX`   |
-| dane (`data/suggestions.json`)          | stale-while-revalidate | `rachunki-dane-vX`        |
+| Zasoby                                 | Strategia              | Cache                   |
+| -------------------------------------- | ---------------------- | ----------------------- |
+| pliki aplikacji (HTML, CSS, JS, ikony) | cache first            | `rachunki-statyczny-vX` |
+| dane (`data/suggestions.json`)         | stale-while-revalidate | `rachunki-dane-vX`      |
 
 - **install** – zapisuje w cache pliki aplikacji (precache) i pierwszą kopię danych,
 - **activate** – usuwa cache poprzednich wersji,
 - **fetch** – obsługuje tylko żądania GET z własnej domeny; plik pobrany z sieci
   jest dopisywany do cache; przy braku sieci nawigacja pokazuje `offline.html`.
+- przy szukaniu w cache pomijany jest parametr adresu (`ignoreSearch`), dzięki czemu
+  start z ikony (`?source=pwa`) i ze skrótów działa offline.
 
 **Aktualizacja:** przy każdej zmianie plików aplikacji należy zmienić stałą `WERSJA`
 w `sw.js`. Nowa wersja Service Workera nie aktywuje się sama – czeka, a strona
