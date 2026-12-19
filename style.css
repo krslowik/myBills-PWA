@@ -210,3 +210,13 @@ body {
 		display: none;
 	}
 }
+
+.start-info {
+	margin: 0 0 16px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	background: #e3efe8;
+	color: var(--color-primary);
+	font-size: 0.9rem;
+	text-align: center;
+}
