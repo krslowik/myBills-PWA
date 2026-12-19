@@ -126,6 +126,21 @@ window.addEventListener('offline', showNetworkStatus)
 
 showNetworkStatus()
 
+const params = new URLSearchParams(location.search)
+const startInfo = document.getElementById('start-info')
+
+if (params.get('source') === 'pwa') {
+	startInfo.textContent = 'Uruchomiono z ikony aplikacji'
+	startInfo.hidden = false
+} else if (params.get('source') === 'skrot') {
+	startInfo.textContent = 'Uruchomiono ze skrótu'
+	startInfo.hidden = false
+}
+
+if (params.get('akcja') === 'dodaj') {
+	document.getElementById('bill-name').focus()
+}
+
 let refreshing = false
 
 if ('serviceWorker' in navigator) {

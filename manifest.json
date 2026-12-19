@@ -37,6 +37,22 @@
 			"purpose": "maskable"
 		}
 	],
+	"shortcuts": [
+		{
+			"name": "Dodaj rachunek",
+			"short_name": "Dodaj",
+			"description": "Otwórz aplikację z polem do wpisania nowego rachunku",
+			"url": "./?source=skrot&akcja=dodaj",
+			"icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+		},
+		{
+			"name": "Historia płatności",
+			"short_name": "Historia",
+			"description": "Zapłacone rachunki z poprzednich miesięcy",
+			"url": "./history.html?source=skrot",
+			"icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+		}
+	],
 	"categories": ["finance", "productivity"],
 	"prefer_related_applications": false
 }
