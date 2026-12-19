@@ -1,23 +1,30 @@
 {
+	"id": "/moje-rachunki",
 	"name": "Moje Rachunki",
 	"short_name": "Rachunki",
 	"description": "Prosta lista stałych rachunków do odhaczania co miesiąc.",
-	"start_url": "./",
+	"lang": "pl",
+	"dir": "ltr",
+	"start_url": "./?source=pwa",
 	"scope": "./",
 	"display": "standalone",
+	"orientation": "any",
 	"background_color": "#f3f5f4",
 	"theme_color": "#2f6f4f",
-	"lang": "pl",
 	"icons": [
 		{
 			"src": "icon-192.png",
 			"sizes": "192x192",
-			"type": "image/png"
+			"type": "image/png",
+			"purpose": "any"
 		},
 		{
 			"src": "icon-512.png",
 			"sizes": "512x512",
-			"type": "image/png"
+			"type": "image/png",
+			"purpose": "any"
 		}
-	]
+	],
+	"categories": ["finance", "productivity"],
+	"prefer_related_applications": false
 }

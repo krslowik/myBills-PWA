@@ -1,4 +1,4 @@
-const WERSJA = 'v8'
+const WERSJA = 'v10'
 const CACHE_STATYCZNY = `rachunki-statyczny-${WERSJA}`
 const CACHE_DANE = `rachunki-dane-${WERSJA}`
 
@@ -56,7 +56,7 @@ self.addEventListener('fetch', event => {
 })
 
 async function cacheFirst(request) {
-	const fromCache = await caches.match(request)
+	const fromCache = await caches.match(request, { ignoreSearch: true })
 	if (fromCache) return fromCache
 
 	try {
