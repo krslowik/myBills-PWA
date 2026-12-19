@@ -198,15 +198,24 @@ body {
 	}
 }
 
-.install-hint {
-	margin-top: 24px;
-	text-align: center;
-	font-size: 0.85rem;
-	color: var(--color-muted);
+.install-btn {
+	display: block;
+	margin: 24px auto 0;
+	padding: 10px 18px;
+	font-size: 1rem;
+	border: 2px solid var(--color-primary);
+	border-radius: 8px;
+	background: #ffffff;
+	color: var(--color-primary);
+	cursor: pointer;
+}
+
+.install-btn[hidden] {
+	display: none;
 }
 
 @media (display-mode: standalone) {
-	.install-hint {
+	.install-btn {
 		display: none;
 	}
 }

@@ -141,6 +141,29 @@ if (params.get('akcja') === 'dodaj') {
 	document.getElementById('bill-name').focus()
 }
 
+const installBtn = document.getElementById('install-btn')
+let deferredPrompt = null
+
+window.addEventListener('beforeinstallprompt', event => {
+	event.preventDefault()
+	deferredPrompt = event
+	installBtn.hidden = false
+})
+
+installBtn.addEventListener('click', async () => {
+	if (!deferredPrompt) return
+	deferredPrompt.prompt()
+	const { outcome } = await deferredPrompt.userChoice
+	console.log('Decyzja użytkownika:', outcome)
+	deferredPrompt = null
+	installBtn.hidden = true
+})
+
+window.addEventListener('appinstalled', () => {
+	installBtn.hidden = true
+	console.log('Aplikacja została zainstalowana')
+})
+
 let refreshing = false
 
 if ('serviceWorker' in navigator) {
