@@ -1,4 +1,4 @@
-const WERSJA = 'v10'
+const WERSJA = 'v11'
 const CACHE_STATYCZNY = `rachunki-statyczny-${WERSJA}`
 const CACHE_DANE = `rachunki-dane-${WERSJA}`
 
@@ -13,6 +13,8 @@ const PLIKI_DO_PRECACHE = [
 	'./manifest.json',
 	'./icon-192.png',
 	'./icon-512.png',
+	'./maskable-192.png',
+	'./maskable-512.png',
 ]
 
 self.addEventListener('install', event => {
