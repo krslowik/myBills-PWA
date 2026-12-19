@@ -3,14 +3,12 @@ const payments = JSON.parse(localStorage.getItem('payments')) || {}
 
 const container = document.getElementById('history')
 
-// Klucze miesięcy, np. ['2026-11', '2026-12'], od najnowszego
 const months = Object.keys(payments).sort().reverse()
 
 months.forEach(monthKey => {
 	const paidIds = Object.keys(payments[monthKey])
 	if (paidIds.length === 0) return
 
-	// '2026-12' → „grudzień 2026”
 	const [year, month] = monthKey.split('-')
 	const title = new Date(year, month - 1).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' })
 

@@ -45,7 +45,6 @@ body {
 	padding: 16px;
 }
 
-/* Formularz dodawania */
 .add-form {
 	display: flex;
 	gap: 8px;
@@ -71,7 +70,6 @@ body {
 	cursor: pointer;
 }
 
-/* Lista rachunków */
 .bill-list {
 	list-style: none;
 	margin: 0;
@@ -134,7 +132,6 @@ body {
 	color: var(--color-muted);
 }
 
-/* Pasek „Dostępna nowa wersja” */
 .update-banner {
 	display: flex;
 	align-items: center;
@@ -158,7 +155,6 @@ body {
 	color: #ffffff;
 	cursor: pointer;
 }
-/* Znaczek online / offline */
 .net-status {
 	display: inline-block;
 	margin-top: 8px;
@@ -172,7 +168,6 @@ body {
 	background: var(--color-danger);
 }
 
-/* Historia płatności */
 .history-month h2 {
 	font-size: 1.1rem;
 	color: var(--color-primary);
@@ -187,7 +182,6 @@ body {
 	color: var(--color-primary);
 }
 
-/* Duże ekrany: szersza strona i rachunki w dwóch kolumnach */
 @media (min-width: 768px) {
 	.container {
 		max-width: 860px;
@@ -211,7 +205,6 @@ body {
 	color: var(--color-muted);
 }
 
-/* Aplikacja uruchomiona po instalacji – podpowiedź nie jest potrzebna */
 @media (display-mode: standalone) {
 	.install-hint {
 		display: none;
